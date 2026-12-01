@@ -357,7 +357,7 @@ svg {
     color: var(--text);
 }
 
-.select-wrap > svg {
+.select-wrap>svg {
     position: absolute;
     right: 7px;
     width: 14px;
@@ -433,7 +433,7 @@ svg {
     background: #303a33;
 }
 
-.progress-track > span {
+.progress-track>span {
     display: block;
     width: 0;
     height: 100%;
@@ -715,7 +715,7 @@ svg {
     stroke-width: 1.5;
 }
 
-.rest-state > .eyebrow {
+.rest-state>.eyebrow {
     color: #c39b77;
     font-size: 8px;
 }
@@ -1178,7 +1178,7 @@ svg {
     font-weight: 400;
 }
 
-.profile-section-heading > span {
+.profile-section-heading>span {
     color: #7d887c;
     font-size: 9px;
 }
@@ -1248,7 +1248,7 @@ svg {
     gap: 14px;
 }
 
-.settings-control-row > span {
+.settings-control-row>span {
     display: grid;
     gap: 4px;
 }
@@ -1399,12 +1399,12 @@ svg {
     gap: 4px;
 }
 
-.set-input-field > span {
+.set-input-field>span {
     color: #899487;
     font-size: 8px;
 }
 
-.set-input-field > span small {
+.set-input-field>span small {
     margin-left: 3px;
     color: #6f7a6e;
     font-size: 8px;
@@ -1438,18 +1438,18 @@ svg {
     gap: 7px;
 }
 
-.form-field > span {
+.form-field>span {
     color: #b7bdae;
     font-size: 10px;
     font-weight: 550;
 }
 
-.form-field > span b {
+.form-field>span b {
     color: var(--clay);
     font-weight: 500;
 }
 
-.form-field > span small {
+.form-field>span small {
     margin-left: 3px;
     color: #7d887c;
     font-size: 9px;
@@ -1985,7 +1985,7 @@ svg {
     background: #dfe4d9;
 }
 
-:root[data-theme="light"] .progress-track > span {
+:root[data-theme="light"] .progress-track>span {
     background: #82966f;
 }
 
@@ -2003,7 +2003,7 @@ svg {
     color: #29342d;
 }
 
-:root[data-theme="light"] .select-wrap > svg {
+:root[data-theme="light"] .select-wrap>svg {
     stroke: #687568;
 }
 
@@ -2105,7 +2105,7 @@ svg {
 }
 
 :root[data-theme="light"] .field-label,
-:root[data-theme="light"] .form-field > span,
+:root[data-theme="light"] .form-field>span,
 :root[data-theme="light"] .set-fields-heading,
 :root[data-theme="light"] .rest-reason-label {
     color: #647163;
@@ -2113,11 +2113,11 @@ svg {
 
 :root[data-theme="light"] .exercise-count,
 :root[data-theme="light"] .set-fields-heading span:last-child,
-:root[data-theme="light"] .set-input-field > span,
-:root[data-theme="light"] .set-input-field > span small,
-:root[data-theme="light"] .form-field > span small,
+:root[data-theme="light"] .set-input-field>span,
+:root[data-theme="light"] .set-input-field>span small,
+:root[data-theme="light"] .form-field>span small,
 :root[data-theme="light"] .settings-note,
-:root[data-theme="light"] .profile-section-heading > span {
+:root[data-theme="light"] .profile-section-heading>span {
     color: #768174;
 }
 
@@ -2226,7 +2226,7 @@ svg {
     color: #8e6a43;
 }
 
-:root[data-theme="light"] .rest-state > .eyebrow {
+:root[data-theme="light"] .rest-state>.eyebrow {
     color: #8b6947;
 }
 
@@ -2384,6 +2384,7 @@ svg {
 }
 
 @media (max-width: 720px) {
+
     input:not([type="file"]),
     select,
     textarea {
@@ -2457,7 +2458,7 @@ svg {
     .panel-label,
     .workout-heading .eyebrow,
     .field-label,
-    .rest-state > .eyebrow,
+    .rest-state>.eyebrow,
     .activity-type-label,
     .set-fields-heading {
         font-size: 10px;
@@ -2479,7 +2480,7 @@ svg {
     .rest-reason-label,
     .rest-planned-workout,
     .profile-feedback,
-    .profile-section-heading > span,
+    .profile-section-heading>span,
     .profile-photo-actions small,
     .profile-upload-button,
     .settings-control-row strong,
@@ -2489,10 +2490,10 @@ svg {
     .activity-type-button,
     .set-fields-heading span:last-child,
     .set-field-name,
-    .set-input-field > span,
-    .set-input-field > span small,
-    .form-field > span,
-    .form-field > span small,
+    .set-input-field>span,
+    .set-input-field>span small,
+    .form-field>span,
+    .form-field>span small,
     .data-actions .button {
         font-size: 11px;
     }
@@ -2528,6 +2529,7 @@ svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {

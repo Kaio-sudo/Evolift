@@ -1,10 +1,12 @@
 const STORAGE_KEY = "evolift.workout-planner.v1";
 const DAYS = [
-    { id: "monday", name: "Segunda-feira", shortName: "Segunda", initial: "S" },
-    { id: "tuesday", name: "Terça-feira", shortName: "Terça", initial: "T" },
-    { id: "wednesday", name: "Quarta-feira", shortName: "Quarta", initial: "Q" },
-    { id: "thursday", name: "Quinta-feira", shortName: "Quinta", initial: "Q" },
-    { id: "friday", name: "Sexta-feira", shortName: "Sexta", initial: "S" }
+    { id: "monday", name: "Segunda-feira", shortName: "Segunda", compactName: "Seg", initial: "S" },
+    { id: "tuesday", name: "Terça-feira", shortName: "Terça", compactName: "Ter", initial: "T" },
+    { id: "wednesday", name: "Quarta-feira", shortName: "Quarta", compactName: "Qua", initial: "Q" },
+    { id: "thursday", name: "Quinta-feira", shortName: "Quinta", compactName: "Qui", initial: "Q" },
+    { id: "friday", name: "Sexta-feira", shortName: "Sexta", compactName: "Sex", initial: "S" },
+    { id: "saturday", name: "Sábado", shortName: "Sábado", compactName: "Sáb", initial: "S" },
+    { id: "sunday", name: "Domingo", shortName: "Domingo", compactName: "Dom", initial: "D" }
 ];
 const DEFAULT_PROFILE = { name: "", email: "", avatar: "" };
 const DEFAULT_SETTINGS = { appearance: "dark", weeklyGoal: 5, weightUnit: "kg" };
@@ -14,8 +16,6 @@ const elements = {
     app: document.querySelector("#app"),
     fatalError: document.querySelector("#fatal-error"),
     fatalErrorMessage: document.querySelector("#fatal-error-message"),
-    greeting: document.querySelector("#greeting"),
-    todayDate: document.querySelector("#today-date"),
     weekSelect: document.querySelector("#week-select"),
     previousWeek: document.querySelector("#previous-week"),
     nextWeek: document.querySelector("#next-week"),
@@ -136,7 +136,7 @@ function dateFromISO(value) {
 function getWeekRange(startDate) {
     const start = dateFromISO(startDate);
     const end = new Date(start);
-    end.setDate(end.getDate() + 4);
+    end.setDate(end.getDate() + 6);
     const monthFormatter = new Intl.DateTimeFormat("pt-BR", { month: "short" });
     const startMonth = monthFormatter.format(start).replace(".", "");
     const endMonth = monthFormatter.format(end).replace(".", "");
@@ -175,7 +175,7 @@ function isValidWeek(week) {
         /^\d{4}-\d{2}-\d{2}$/.test(week.startDate) &&
         !Number.isNaN(dateFromISO(week.startDate).getTime()) &&
         Array.isArray(week.days) &&
-        week.days.length === DAYS.length &&
+        (week.days.length === 5 || week.days.length === DAYS.length) &&
         week.days.every((day, index) =>
             day &&
             day.id === DAYS[index].id &&
@@ -328,10 +328,12 @@ function loadState() {
     const orderedWeeks = parsed.weeks
         .map((week) => ({
             ...week,
-            days: week.days.map((day) => ({
-                ...day,
-                exercises: day.exercises.map(normalizeActivity)
-            }))
+            days: DAYS.map((definition) => {
+                const day = week.days.find((storedDay) => storedDay.id === definition.id);
+                return day
+                    ? { ...day, exercises: day.exercises.map(normalizeActivity) }
+                    : { id: definition.id, name: "", exercises: [], restReason: "" };
+            })
         }))
         .sort((a, b) => a.startDate.localeCompare(b.startDate));
     const selectedWeekId = orderedWeeks.some((week) => week.id === parsed.selectedWeekId)
@@ -564,18 +566,6 @@ function loadProfileAvatar(event) {
     reader.readAsDataURL(file);
 }
 
-function renderGreeting() {
-    const now = new Date();
-    const hour = now.getHours();
-    const greeting = hour < 12 ? "Bom dia." : hour < 18 ? "Boa tarde." : "Boa noite.";
-    elements.greeting.innerHTML = `${greeting} <span>Vamos organizar a semana?</span>`;
-    elements.todayDate.textContent = new Intl.DateTimeFormat("pt-BR", {
-        weekday: "long",
-        day: "numeric",
-        month: "long"
-    }).format(now).toLocaleUpperCase("pt-BR");
-}
-
 function renderWeekPicker() {
     const weeks = getOrderedWeeks();
     const options = weeks.map((week) => {
@@ -615,12 +605,15 @@ function renderDayList() {
         const copy = document.createElement("span");
         copy.className = "day-copy";
         const name = document.createElement("span");
-        name.className = "day-name";
+        name.className = "day-name day-name-full";
         name.textContent = dayDetails.shortName;
+        const compactName = document.createElement("span");
+        compactName.className = "day-name day-name-compact";
+        compactName.textContent = dayDetails.compactName;
         const summaryText = hasRest(day)
             ? "Descanso registrado"
             : day.name.trim() || (day.exercises.length ? `${day.exercises.length} atividades` : "");
-        copy.append(name);
+        copy.append(name, compactName);
         if (summaryText) {
             const summary = document.createElement("span");
             summary.className = "day-summary";
@@ -828,7 +821,6 @@ function renderWorkout() {
 }
 
 function render() {
-    renderGreeting();
     renderWeekPicker();
     renderDayList();
     renderWorkout();

@@ -188,11 +188,7 @@ svg {
 .page-content {
     width: min(100% - 56px, 1080px);
     margin: 0 auto;
-    padding: 42px 0 27px;
-}
-
-.intro {
-    margin-bottom: 36px;
+    padding: 26px 0 27px;
 }
 
 .eyebrow {
@@ -206,51 +202,12 @@ svg {
     letter-spacing: 1.4px;
 }
 
-.date-mark {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--clay);
-}
-
-.intro h1 {
-    margin: 13px 0 6px;
-    color: var(--text);
-    font-family: var(--serif);
-    font-size: clamp(26px, 3.2vw, 34px);
-    font-weight: 400;
-    letter-spacing: -.8px;
-}
-
-.intro h1 span {
-    color: #9da795;
-}
-
-.intro-copy {
-    margin: 0;
-    color: #8d978c;
-    font-size: 12px;
-}
-
 .week-toolbar {
     display: flex;
     min-height: 43px;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 18px;
-}
-
-.week-heading .eyebrow {
-    margin-bottom: 5px;
-    font-size: 8px;
-}
-
-.week-heading h2 {
-    margin: 0;
-    color: #e4e3d8;
-    font-family: var(--serif);
-    font-size: 20px;
-    font-weight: 400;
 }
 
 .week-controls,
@@ -534,6 +491,10 @@ svg {
     color: #d8d9ce;
     font-size: 10px;
     font-weight: 600;
+}
+
+.day-name-compact {
+    display: none;
 }
 
 .day-summary {
@@ -1576,11 +1537,7 @@ svg {
 
     .page-content {
         width: min(100% - 40px, 620px);
-        padding-top: 32px;
-    }
-
-    .intro {
-        margin-bottom: 29px;
+        padding-top: 24px;
     }
 
     .workout-layout {
@@ -1603,7 +1560,7 @@ svg {
     }
 
     .day-list {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(7, minmax(0, 1fr));
         gap: 5px;
     }
 
@@ -1630,6 +1587,14 @@ svg {
         font-size: 9px;
     }
 
+    .day-name-full {
+        display: none;
+    }
+
+    .day-name-compact {
+        display: inline;
+    }
+
     .day-summary {
         width: 100%;
         font-size: 8px;
@@ -1641,7 +1606,7 @@ svg {
     }
 
     .day-meta {
-        gap: 5px;
+        gap: 3px;
     }
 }
 
@@ -1658,22 +1623,7 @@ svg {
 
     .page-content {
         width: calc(100% - 28px);
-        padding-top: 27px;
-    }
-
-    .intro h1 {
-        font-size: 27px;
-        line-height: 1.2;
-    }
-
-    .intro h1 span {
-        display: block;
-        margin-top: 3px;
-        font-size: 24px;
-    }
-
-    .intro-copy {
-        font-size: 11px;
+        padding-top: 20px;
     }
 
     .week-toolbar {
@@ -1692,6 +1642,12 @@ svg {
     .week-picker {
         flex: 1 0 100%;
         min-width: 0;
+    }
+
+    .day-count {
+        min-width: 16px;
+        height: 18px;
+        padding: 0 3px;
     }
 
     .select-wrap {
@@ -1946,21 +1902,14 @@ svg {
     color: #344135;
 }
 
-:root[data-theme="light"] .eyebrow,
-:root[data-theme="light"] .week-heading h2 {
+:root[data-theme="light"] .eyebrow {
     color: #56644f;
 }
 
-:root[data-theme="light"] .intro h1,
 :root[data-theme="light"] .workout-heading h2,
 :root[data-theme="light"] .exercise-section-heading h3,
 :root[data-theme="light"] .empty-title {
     color: #29342d;
-}
-
-:root[data-theme="light"] .intro h1 span,
-:root[data-theme="light"] .intro-copy {
-    color: #687568;
 }
 
 :root[data-theme="light"] .weekly-progress {
@@ -2435,15 +2384,6 @@ svg {
         font-size: 12px;
     }
 
-    .intro h1 {
-        font-size: 30px;
-    }
-
-    .intro h1 span {
-        font-size: 26px;
-    }
-
-    .intro-copy,
     .weekly-progress-summary,
     .empty-copy,
     .rest-dialog-copy,
@@ -2453,7 +2393,6 @@ svg {
     }
 
     .eyebrow,
-    .week-heading .eyebrow,
     .weekly-progress-intro .eyebrow,
     .panel-label,
     .workout-heading .eyebrow,
@@ -2462,10 +2401,6 @@ svg {
     .activity-type-label,
     .set-fields-heading {
         font-size: 10px;
-    }
-
-    .week-heading h2 {
-        font-size: 22px;
     }
 
     .weekly-progress-value span,

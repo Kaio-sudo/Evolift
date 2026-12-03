@@ -41,17 +41,9 @@
         </header>
 
         <main class="page-content">
-            <section class="intro" aria-labelledby="greeting">
-                <p class="eyebrow"><span class="date-mark"></span><span id="today-date"></span></p>
-                <h1 id="greeting">Bom dia. <span>Vamos organizar a semana?</span></h1>
-                <p class="intro-copy">Sua rotina de treino, simples e no seu ritmo.</p>
-            </section>
+            <h1 class="visually-hidden">Planejamento semanal de treinos</h1>
 
             <section class="week-toolbar" aria-label="Navegação entre semanas">
-                <div class="week-heading">
-                    <p class="eyebrow">PLANEJAMENTO</p>
-                    <h2>Sua semana</h2>
-                </div>
                 <div class="week-controls">
                     <div class="week-picker">
                         <button class="icon-button" id="previous-week" type="button" aria-label="Semana anterior">
@@ -98,11 +90,11 @@
                 </div>
                 <div class="weekly-progress-meter">
                     <div class="weekly-progress-value">
-                        <strong id="weekly-progress-count">0/5</strong>
+                        <strong id="weekly-progress-count">0/7</strong>
                         <span>dias planejados</span>
                     </div>
                     <div class="progress-track" id="weekly-progress-bar" role="progressbar"
-                        aria-label="Dias planejados nesta semana" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+                        aria-label="Dias planejados nesta semana" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0">
                         <span></span>
                     </div>
                 </div>
@@ -110,7 +102,7 @@
 
             <section class="workout-layout" aria-label="Treinos da semana">
                 <nav class="day-panel" aria-label="Dias da semana">
-                    <p class="panel-label">DIAS DE TREINO <span>SEG — SEX</span></p>
+                    <p class="panel-label">DIAS DA SEMANA <span>SEG — DOM</span></p>
                     <div class="day-list" id="day-list"></div>
                 </nav>
 

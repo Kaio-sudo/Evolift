@@ -1,16 +1,16 @@
 # Evolift
 
-Organize sua rotina de treinos de segunda a sexta, acompanhe o planejamento semanal e consulte seus exercícios durante o treino. O Evolift é um aplicativo web responsivo e instalável (PWA), com tema escuro por padrão e dados armazenados localmente no navegador.
+Organize sua rotina de treinos de segunda a domingo, acompanhe o planejamento semanal e consulte seus exercícios durante o treino. O Evolift é um aplicativo web responsivo e instalável (PWA), com tema escuro por padrão e dados armazenados localmente no navegador.
 
 ## Recursos
 
 ### Planejamento semanal
 
-- Organize treinos de segunda a sexta em semanas independentes.
+- Organize treinos de segunda a domingo em semanas independentes.
 - Consulte a faixa de datas, navegue entre semanas e crie uma semana em branco ou uma cópia da semana selecionada.
 - Exclua uma semana específica; as semanas restantes são renumeradas. Se a última semana for excluída, uma Semana 1 vazia é criada.
 - Use “Recomeçar na Semana 1” para apagar a organização de treinos e iniciar uma semana vazia para a semana atual.
-- Acompanhe o progresso de segunda a sexta: a barra considera como planejado cada dia com treino ou descanso registrado. O resumo diferencia dias com treino de dias de descanso.
+- Acompanhe o progresso de segunda a domingo: a barra considera como planejado cada dia com treino ou descanso registrado. O resumo diferencia dias com treino de dias de descanso.
 
 ### Treinos e atividades
 
@@ -28,7 +28,7 @@ Organize sua rotina de treinos de segunda a sexta, acompanhe o planejamento sema
 - Exporte um arquivo JSON com os dados do Evolift, incluindo semanas, treinos, perfil e preferências.
 - Restaure as preferências padrão sem apagar os treinos ou limpe os dados armazenados após confirmação.
 
-As alterações são salvas automaticamente no navegador. Não há conta, servidor de dados ou sincronização entre dispositivos. A meta configurável é uma preferência; a barra de progresso da tela principal mostra os dias planejados entre os cinco dias úteis.
+As alterações são salvas automaticamente no navegador. Não há conta, servidor de dados ou sincronização entre dispositivos. A meta configurável é uma preferência; a barra de progresso da tela principal mostra os dias planejados entre os sete dias da semana.
 
 ## Instalar e usar no celular (PWA)
 

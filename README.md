@@ -12,6 +12,10 @@ Organize sua rotina de treinos de segunda a domingo, acompanhe o planejamento se
 - Use “Recomeçar na Semana 1” para apagar a organização de treinos e iniciar uma semana vazia para a semana atual.
 - Acompanhe o progresso de segunda a domingo: a barra considera como planejado cada dia com treino ou descanso registrado. O resumo diferencia dias com treino de dias de descanso.
 
+### Interface e acessibilidade
+
+- Use a interface responsiva com transições discretas em botões, navegação entre dias e semanas, diálogos e notificações. As animações respeitam a preferência do sistema por movimento reduzido.
+
 ### Treinos e atividades
 
 - Dê um nome ao treino de cada dia.

@@ -15,7 +15,7 @@ const MAX_AVATAR_FILE_SIZE = 20 * 1024 * 1024;
 const elements = {
     app: document.querySelector("#app"),
     splashScreen: document.querySelector("#splash-screen"),
-    splashName: document.querySelector("#splash-name"),
+    splashLogo: document.querySelector(".splash-logo"),
     fatalError: document.querySelector("#fatal-error"),
     fatalErrorMessage: document.querySelector("#fatal-error-message"),
     weekSelect: document.querySelector("#week-select"),
@@ -117,8 +117,8 @@ function hideSplashWhenReady() {
     if (splashAnimationFinished) elements.splashScreen.classList.add("is-leaving");
 }
 
-elements.splashName.addEventListener("animationend", (event) => {
-    if (event.animationName !== "splash-name-enter") return;
+elements.splashLogo.addEventListener("animationend", (event) => {
+    if (event.animationName !== "splash-logo-enter") return;
     splashAnimationFinished = true;
     hideSplashWhenReady();
 });

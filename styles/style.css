@@ -128,15 +128,18 @@ svg {
     font-weight: 600;
     line-height: 1;
     cursor: pointer;
-    transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease, box-shadow .16s ease;
 }
 
 .button:hover:not(:disabled) {
     transform: translateY(-1px);
+    box-shadow: 0 3px 9px rgba(0, 0, 0, .16);
 }
 
 .button:active:not(:disabled) {
-    transform: translateY(0);
+    transform: scale(.97);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12);
+    transition-duration: .08s;
 }
 
 .button:focus-visible,
@@ -239,12 +242,18 @@ svg {
     background: transparent;
     color: #9eaa9b;
     cursor: pointer;
-    transition: background-color .15s ease, color .15s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
 }
 
 .icon-button:hover:not(:disabled) {
     background: #2a342d;
     color: var(--text);
+}
+
+.icon-button:active:not(:disabled) {
+    transform: scale(.94);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .16);
+    transition-duration: .08s;
 }
 
 .icon-button:disabled {
@@ -337,6 +346,14 @@ svg {
     border: 1px solid #303a33;
     border-radius: 7px;
     background: #1b231e;
+    transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+@media (hover: hover) {
+    .weekly-progress:hover {
+        border-color: #3b493d;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, .1);
+    }
 }
 
 .weekly-progress-intro .eyebrow {
@@ -450,11 +467,22 @@ svg {
     color: var(--text);
     text-align: left;
     cursor: pointer;
-    transition: background-color .16s ease, border-color .16s ease;
+    transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .16s ease;
 }
 
 .day-button:hover {
     background: #222a24;
+}
+
+.day-button:active {
+    transform: scale(.985);
+    transition-duration: .08s;
+}
+
+@media (hover: hover) {
+    .day-button:hover {
+        transform: translateY(-1px);
+    }
 }
 
 .day-button.is-selected {
@@ -562,6 +590,40 @@ svg {
 .workout-panel {
     min-width: 0;
     padding: 23px 26px 16px;
+}
+
+.workout-panel.is-entering {
+    animation: workout-panel-enter .2s ease-out both;
+}
+
+@keyframes workout-panel-enter {
+    from {
+        opacity: .78;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#workout-content:not([hidden]),
+.rest-state:not([hidden]),
+.empty-state:not([hidden]) {
+    animation: content-enter .18s ease-out both;
+}
+
+@keyframes content-enter {
+    from {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .workout-heading {
@@ -799,7 +861,7 @@ svg {
     border: 1px solid #303a33;
     border-radius: 5px;
     background: #202823;
-    transition: border-color .16s ease, background-color .16s ease, transform .16s ease;
+    transition: border-color .16s ease, background-color .16s ease, transform .16s ease, box-shadow .16s ease;
     animation: exercise-arrive .18s ease both;
 }
 
@@ -807,6 +869,7 @@ svg {
     transform: translateY(-1px);
     border-color: #3d493f;
     background: #222b25;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .12);
 }
 
 @keyframes exercise-arrive {
@@ -933,7 +996,7 @@ svg {
     background: transparent;
     color: #8f9b8e;
     cursor: pointer;
-    transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
 }
 
 .exercise-action:hover:not(:disabled) {
@@ -941,6 +1004,11 @@ svg {
     background: #2a342d;
     color: var(--text);
     transform: translateY(-1px);
+}
+
+.exercise-action:active:not(:disabled) {
+    transform: scale(.92);
+    transition-duration: .08s;
 }
 
 .exercise-action:disabled {
@@ -1028,12 +1096,18 @@ svg {
     color: #b6c09f;
     font-size: 10px;
     cursor: pointer;
-    transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+    transition: border-color .15s ease, background-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
 }
 
 .add-exercise-button:hover {
     border-color: #829170;
     background: #222b24;
+}
+
+.add-exercise-button:active {
+    transform: scale(.99);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .12);
+    transition-duration: .08s;
 }
 
 .add-symbol {
@@ -1052,11 +1126,36 @@ svg {
     background: #202823;
     color: var(--text);
     box-shadow: 0 22px 70px rgba(0, 0, 0, .45);
+    opacity: 0;
+    transform: translateY(8px) scale(.99);
+    transition: opacity .18s ease, transform .18s ease, overlay .18s ease allow-discrete, display .18s ease allow-discrete;
+}
+
+.dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
 }
 
 .dialog::backdrop {
     background: rgba(7, 11, 8, .72);
     backdrop-filter: blur(2px);
+    opacity: 0;
+    transition: opacity .18s ease, overlay .18s ease allow-discrete;
+}
+
+.dialog[open]::backdrop {
+    opacity: 1;
+}
+
+@starting-style {
+    .dialog[open] {
+        opacity: 0;
+        transform: translateY(8px) scale(.99);
+    }
+
+    .dialog[open]::backdrop {
+        opacity: 0;
+    }
 }
 
 .exercise-form {
@@ -1288,6 +1387,12 @@ svg {
     color: #909b8e;
     font-size: 10px;
     cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease;
+}
+
+.activity-type-button:active {
+    transform: scale(.98);
+    transition-duration: .08s;
 }
 
 .activity-type-button:hover {
@@ -1470,13 +1575,15 @@ svg {
     line-height: 1.5;
     opacity: 0;
     pointer-events: none;
-    transform: translateY(7px);
-    transition: opacity .18s ease, transform .18s ease;
+    transform: translateY(7px) scale(.98);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    transition: opacity .18s ease, transform .18s ease, box-shadow .18s ease;
 }
 
 .toast.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
 }
 
 .toast.is-error {
@@ -1915,6 +2022,13 @@ svg {
 :root[data-theme="light"] .weekly-progress {
     border-color: #d5dbd1;
     background: #f8f8f2;
+}
+
+@media (hover: hover) {
+    :root[data-theme="light"] .weekly-progress:hover {
+        border-color: #bdc8b9;
+        box-shadow: 0 4px 14px rgba(49, 61, 48, .08);
+    }
 }
 
 :root[data-theme="light"] .weekly-progress-intro h2 {

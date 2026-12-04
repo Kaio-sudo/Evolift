@@ -36,6 +36,7 @@ const elements = {
     closeResetWeeksDialog: document.querySelector("#close-reset-weeks-dialog"),
     cancelResetWeeks: document.querySelector("#cancel-reset-weeks"),
     dayList: document.querySelector("#day-list"),
+    workoutPanel: document.querySelector(".workout-panel"),
     selectedDayLabel: document.querySelector("#selected-day-label"),
     selectedDayName: document.querySelector("#selected-day-name"),
     workoutName: document.querySelector("#workout-name"),
@@ -827,10 +828,17 @@ function render() {
     renderProfileTrigger();
 }
 
+function animateWorkoutPanel() {
+    elements.workoutPanel.classList.remove("is-entering");
+    void elements.workoutPanel.offsetWidth;
+    elements.workoutPanel.classList.add("is-entering");
+}
+
 function selectWeek(weekId) {
     state.selectedWeekId = weekId;
     saveState();
     render();
+    animateWorkoutPanel();
 }
 
 function moveWeek(direction) {
@@ -875,6 +883,7 @@ function createWeek(copySelected) {
     state.selectedDayId = DAYS[0].id;
     const saved = saveState();
     render();
+    animateWorkoutPanel();
     if (saved) {
         showToast(copySelected ? "Cópia criada. Edite os treinos desta semana quando quiser." : "Semana em branco criada.");
     }
@@ -922,6 +931,7 @@ function deleteSelectedWeek(event) {
 
     elements.deleteWeekDialog.close();
     render();
+    animateWorkoutPanel();
     showToast(replacementWeek
         ? "Semana excluída. Uma Semana 1 vazia foi criada."
         : "Semana excluída. As semanas restantes foram renumeradas.");
@@ -953,6 +963,7 @@ function restartFromWeekOne(event) {
 
     elements.resetWeeksDialog.close();
     render();
+    animateWorkoutPanel();
     showToast("Organização reiniciada na Semana 1.");
 }
 
@@ -1328,6 +1339,7 @@ elements.dayList.addEventListener("click", (event) => {
     saveState();
     renderDayList();
     renderWorkout();
+    animateWorkoutPanel();
 });
 
 elements.workoutName.addEventListener("input", (event) => {

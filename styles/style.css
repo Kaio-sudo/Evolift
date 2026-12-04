@@ -2454,7 +2454,7 @@ svg {
 
 @media (max-width: 520px) {
     body {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     .button,
@@ -2495,7 +2495,7 @@ svg {
     .empty-copy,
     .rest-dialog-copy,
     .toast {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .eyebrow,
@@ -2506,7 +2506,7 @@ svg {
     .rest-state>.eyebrow,
     .activity-type-label,
     .set-fields-heading {
-        font-size: 10px;
+        font-size: 9px;
     }
 
     .weekly-progress-value span,
@@ -2534,7 +2534,10 @@ svg {
     .set-input-field>span,
     .set-input-field>span small,
     .form-field>span,
-    .form-field>span small,
+    .form-field>span small {
+        font-size: 11px;
+    }
+
     .weekly-progress-intro h2,
     .workout-heading h2,
     .exercise-section-heading h3,
@@ -2542,12 +2545,12 @@ svg {
     .empty-title,
     .rest-state h3,
     .dialog-heading h2 {
-        font-size: 20px;
+        font-size: 18px;
     }
 
     .day-panel,
     .workout-panel {
-        font-size: 15px;
+        font-size: 14px;
     }
 
     .exercise-title,

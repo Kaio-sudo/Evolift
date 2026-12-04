@@ -65,17 +65,6 @@ const elements = {
     appearanceSelect: document.querySelector("#appearance-select"),
     weeklyGoal: document.querySelector("#weekly-goal"),
     weightUnit: document.querySelector("#weight-unit"),
-    exportData: document.querySelector("#export-data"),
-    restoreSettings: document.querySelector("#restore-settings"),
-    clearData: document.querySelector("#clear-data"),
-    restoreSettingsDialog: document.querySelector("#restore-settings-dialog"),
-    restoreSettingsForm: document.querySelector("#restore-settings-form"),
-    closeRestoreSettings: document.querySelector("#close-restore-settings"),
-    cancelRestoreSettings: document.querySelector("#cancel-restore-settings"),
-    clearDataDialog: document.querySelector("#clear-data-dialog"),
-    clearDataForm: document.querySelector("#clear-data-form"),
-    closeClearData: document.querySelector("#close-clear-data"),
-    cancelClearData: document.querySelector("#cancel-clear-data"),
     exerciseCount: document.querySelector("#exercise-count"),
     emptyState: document.querySelector("#empty-state"),
     exerciseList: document.querySelector("#exercise-list"),
@@ -967,68 +956,6 @@ function restartFromWeekOne(event) {
     showToast("Organização reiniciada na Semana 1.");
 }
 
-function restoreDefaultSettings(event) {
-    event.preventDefault();
-    const previousSettings = state.settings;
-    const weightChanges = convertWorkoutWeights(state.settings.weightUnit, DEFAULT_SETTINGS.weightUnit);
-    state.settings = { ...DEFAULT_SETTINGS };
-
-    if (!saveState()) {
-        state.settings = previousSettings;
-        restoreWorkoutWeights(weightChanges);
-        setProfileFeedback("Não foi possível salvar. Verifique o espaço disponível no navegador.", true);
-        return;
-    }
-
-    elements.restoreSettingsDialog.close();
-    applyAppearance();
-    renderProfileForm();
-    render();
-    setProfileFeedback("Configurações padrão restauradas.");
-}
-
-function clearStoredData(event) {
-    event.preventDefault();
-    elements.clearDataDialog.close();
-    elements.profileDialog.close();
-
-    try {
-        window.localStorage.removeItem(STORAGE_KEY);
-        state = loadState();
-    } catch (error) {
-        console.error("Não foi possível limpar os dados do Evolift.", error);
-        showToast("Não foi possível limpar os dados armazenados.", true);
-        return;
-    }
-
-    applyAppearance();
-    render();
-    showToast("Dados limpos. O Evolift foi reiniciado.");
-}
-
-function exportStoredData() {
-    try {
-        const exportPayload = {
-            application: "Evolift",
-            exportedAt: new Date().toISOString(),
-            data: state
-        };
-        const file = new Blob([JSON.stringify(exportPayload, null, 2)], {
-            type: "application/json"
-        });
-        const fileUrl = URL.createObjectURL(file);
-        const link = document.createElement("a");
-        link.href = fileUrl;
-        link.download = `evolift-backup-${toLocalISODate(new Date())}.json`;
-        link.click();
-        window.setTimeout(() => URL.revokeObjectURL(fileUrl), 1000);
-        setProfileFeedback("Cópia dos dados exportada.");
-    } catch (error) {
-        console.error("Não foi possível exportar os dados do Evolift.", error);
-        setProfileFeedback("Não foi possível exportar os dados.", true);
-    }
-}
-
 function updateProfileInitials() {
     elements.profileAvatarInitials.textContent = getProfileInitials(elements.profileName.value);
 }
@@ -1305,16 +1232,6 @@ elements.removeProfileAvatar.addEventListener("click", () => {
 elements.appearanceSelect.addEventListener("change", (event) => {
     applyAppearance(event.currentTarget.value);
 });
-elements.exportData.addEventListener("click", exportStoredData);
-elements.restoreSettings.addEventListener("click", () => elements.restoreSettingsDialog.showModal());
-elements.restoreSettingsForm.addEventListener("submit", restoreDefaultSettings);
-elements.closeRestoreSettings.addEventListener("click", () => elements.restoreSettingsDialog.close());
-elements.cancelRestoreSettings.addEventListener("click", () => elements.restoreSettingsDialog.close());
-elements.clearData.addEventListener("click", () => elements.clearDataDialog.showModal());
-elements.clearDataForm.addEventListener("submit", clearStoredData);
-elements.closeClearData.addEventListener("click", () => elements.clearDataDialog.close());
-elements.cancelClearData.addEventListener("click", () => elements.clearDataDialog.close());
-
 elements.weekSelect.addEventListener("change", (event) => {
     selectWeek(event.currentTarget.value);
 });

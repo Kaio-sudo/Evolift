@@ -1,4 +1,4 @@
-const CACHE_NAME = "evolift-v4";
+const CACHE_NAME = "evolift-v6";
 const CACHE_PREFIX = "evolift-";
 
 const FILES_TO_CACHE = [
@@ -7,6 +7,8 @@ const FILES_TO_CACHE = [
   "./manifest.json",
   "./styles/style.css",
   "./js/script.js",
+  "./assets/fonts/inter-latin-variable.woff2",
+  "./assets/fonts/space-grotesk-latin-variable.woff2",
   "./assets/logo-evolift-transparente.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png"

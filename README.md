@@ -29,8 +29,6 @@ Organize sua rotina de treinos de segunda a domingo, acompanhe o planejamento se
 - Salve nome, e-mail e foto de perfil opcionais neste dispositivo.
 - Escolha o tema escuro ou claro, configure a meta semanal de 1 a 7 dias e selecione kg ou lb.
 - Ao trocar a unidade de peso, as cargas numéricas salvas são convertidas.
-- Exporte um arquivo JSON com os dados do Evolift, incluindo semanas, treinos, perfil e preferências.
-- Restaure as preferências padrão sem apagar os treinos ou limpe os dados armazenados após confirmação.
 
 As alterações são salvas automaticamente no navegador. Não há conta, servidor de dados ou sincronização entre dispositivos. A meta configurável é uma preferência; a barra de progresso da tela principal mostra os dias planejados entre os sete dias da semana.
 
@@ -70,13 +68,14 @@ Abra `http://localhost:4173` no navegador. O servidor também exibe o endereço 
 
 ## Dados e privacidade
 
-Sem sincronização: cada navegador e dispositivo mantém seus próprios dados. Limpar os dados do site no navegador remove os registros locais. Para guardar uma cópia, use **Perfil e configurações → Exportar dados**. O arquivo exportado também pode conter dados de perfil, inclusive a foto; armazene-o com cuidado.
+Sem sincronização: cada navegador e dispositivo mantém seus próprios dados. Limpar os dados do site nas configurações do navegador remove os registros locais. Esta versão não oferece exportação integrada dos dados.
 
 As notificações e os lembretes em segundo plano não estão disponíveis nesta versão.
 
 ## Tecnologias
 
 - HTML, CSS e JavaScript sem frameworks.
+- Fontes Inter e Space Grotesk hospedadas localmente, com suporte offline no PWA.
 - Web App Manifest para metadados e instalação do PWA.
 - Service worker para cache da interface e suporte offline após o carregamento inicial.
 - `localStorage` para semanas, treinos, perfil e preferências.
@@ -87,6 +86,11 @@ As notificações e os lembretes em segundo plano não estão disponíveis nesta
 ```text
 Evolift/
 ├── assets/
+│   ├── fonts/
+│   │   ├── inter-latin-variable.woff2
+│   │   ├── inter-OFL.txt
+│   │   ├── space-grotesk-latin-variable.woff2
+│   │   └── space-grotesk-OFL.txt
 │   └── logo-evolift-transparente.png
 ├── icons/
 │   ├── evolift.ico

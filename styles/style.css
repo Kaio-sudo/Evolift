@@ -1,3 +1,19 @@
+@font-face {
+    font-family: "Inter";
+    src: url("../assets/fonts/inter-latin-variable.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Space Grotesk";
+    src: url("../assets/fonts/space-grotesk-latin-variable.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 300 700;
+    font-display: swap;
+}
+
 :root {
     color-scheme: dark;
     --bg: #171d1a;
@@ -13,8 +29,8 @@
     --moss-strong: #c1cc9b;
     --clay: #d29a78;
     --danger: #dc9a8b;
-    --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-    --serif: Georgia, "Times New Roman", serif;
+    --font-body: "Inter", sans-serif;
+    --font-display: "Space Grotesk", sans-serif;
 }
 
 * {
@@ -34,7 +50,7 @@ body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: var(--sans);
+    font-family: var(--font-body);
     font-size: 14px;
     -webkit-font-smoothing: antialiased;
 }
@@ -364,9 +380,9 @@ svg {
 .weekly-progress-intro h2 {
     margin: 0;
     color: #e2e2d7;
-    font-family: var(--serif);
+    font-family: var(--font-display);
     font-size: 17px;
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .weekly-progress-summary {
@@ -389,9 +405,9 @@ svg {
 
 .weekly-progress-value strong {
     color: #c1cc9b;
-    font-family: var(--serif);
+    font-family: var(--font-display);
     font-size: 16px;
-    font-weight: 400;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
 }
 
@@ -499,7 +515,7 @@ svg {
     border: 1px solid #3b463c;
     border-radius: 50%;
     color: #aeb79d;
-    font-family: var(--serif);
+    font-family: var(--font-body);
     font-size: 12px;
 }
 
@@ -648,9 +664,9 @@ svg {
 .workout-heading h2 {
     margin: 0;
     color: var(--text);
-    font-family: var(--serif);
+    font-family: var(--font-display);
     font-size: 23px;
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: -.3px;
 }
 
@@ -746,9 +762,9 @@ svg {
 .rest-state h3 {
     margin: 8px 0 20px;
     color: #e5e3d8;
-    font-family: var(--serif);
+    font-family: var(--font-display);
     font-size: 22px;
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .rest-reason-label {
@@ -833,9 +849,9 @@ svg {
 .exercise-section-heading h3 {
     margin: 0;
     color: #d7d9cc;
-    font-family: var(--serif);
+    font-family: var(--font-display);
     font-size: 16px;
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .exercise-count {
@@ -892,7 +908,7 @@ svg {
     border: 1px solid #39443a;
     border-radius: 50%;
     color: #a7b194;
-    font-family: var(--serif);
+    font-family: var(--font-body);
     font-size: 11px;
 }
 
@@ -1066,8 +1082,9 @@ svg {
 .empty-title {
     margin: 12px 0 4px;
     color: #d7d9ce;
-    font-family: var(--serif);
+    font-family: var(--font-display);
     font-size: 15px;
+    font-weight: 500;
 }
 
 .empty-copy {
@@ -1179,9 +1196,9 @@ svg {
 .dialog-heading h2 {
     margin: 0;
     color: #e6e5d9;
-    font-family: var(--serif);
+    font-family: var(--font-display);
     font-size: 21px;
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .dialog-close {
@@ -1233,9 +1250,9 @@ svg {
 .profile-section-heading h3 {
     margin: 0;
     color: #e4e3d8;
-    font-family: var(--serif);
+    font-family: var(--font-display);
     font-size: 16px;
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .profile-section-heading>span {
@@ -1260,7 +1277,7 @@ svg {
     border-radius: 50%;
     background: #303b31;
     color: #d7ddc0;
-    font-family: var(--serif);
+    font-family: var(--font-body);
     font-size: 20px;
 }
 
@@ -1340,24 +1357,6 @@ svg {
 .profile-field-grid select:focus {
     border-color: #899775;
     box-shadow: 0 0 0 2px rgba(145, 161, 122, .12);
-}
-
-.settings-note {
-    margin: 0;
-    color: #879286;
-    font-size: 9px;
-    line-height: 1.5;
-}
-
-.data-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-}
-
-.data-actions .button {
-    min-height: 32px;
-    font-size: 9px;
 }
 
 .profile-dialog-actions {
@@ -1455,7 +1454,7 @@ svg {
 
 .set-field-name {
     color: #b6c09f;
-    font-family: var(--serif);
+    font-family: var(--font-body);
     font-size: 11px;
 }
 
@@ -1615,9 +1614,9 @@ svg {
 
 .fatal-error h1 {
     color: #ebe7dc;
-    font-family: var(--serif);
+    font-family: var(--font-display);
     font-size: 22px;
-    font-weight: 400;
+    font-weight: 500;
 }
 
 .fatal-error p {
@@ -2179,7 +2178,6 @@ svg {
 :root[data-theme="light"] .set-input-field>span,
 :root[data-theme="light"] .set-input-field>span small,
 :root[data-theme="light"] .form-field>span small,
-:root[data-theme="light"] .settings-note,
 :root[data-theme="light"] .profile-section-heading>span {
     color: #768174;
 }
@@ -2428,11 +2426,6 @@ svg {
         gap: 8px;
     }
 
-    .data-actions {
-        display: grid;
-        grid-template-columns: 1fr;
-    }
-
     .profile-dialog-actions .button {
         flex: 1;
         padding: 0 8px;
@@ -2501,7 +2494,6 @@ svg {
     .weekly-progress-summary,
     .empty-copy,
     .rest-dialog-copy,
-    .settings-note,
     .toast {
         font-size: 13px;
     }
@@ -2543,10 +2535,6 @@ svg {
     .set-input-field>span small,
     .form-field>span,
     .form-field>span small,
-    .data-actions .button {
-        font-size: 11px;
-    }
-
     .weekly-progress-intro h2,
     .workout-heading h2,
     .exercise-section-heading h3,

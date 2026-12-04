@@ -85,6 +85,67 @@ svg {
     display: none !important;
 }
 
+.splash-screen {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    opacity: 1;
+    transition: opacity .24s ease;
+}
+
+.splash-screen.is-leaving {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.splash-content {
+    display: grid;
+    justify-items: center;
+}
+
+.splash-logo {
+    display: block;
+    width: min(220px, 58vw);
+    height: auto;
+    animation: splash-logo-enter .46s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.splash-name {
+    margin-top: 12px;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    animation: splash-name-enter .36s ease-out .08s both;
+}
+
+@keyframes splash-logo-enter {
+    from {
+        opacity: 0;
+        transform: scale(.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes splash-name-enter {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .app-shell {
     min-height: 100vh;
 }

@@ -14,7 +14,8 @@ Organize sua rotina de treinos de segunda a domingo, acompanhe o planejamento se
 
 ### Interface e acessibilidade
 
-- Use a interface responsiva com transições discretas em botões, navegação entre dias e semanas, diálogos e notificações. As animações respeitam a preferência do sistema por movimento reduzido.
+- Ao iniciar o app, veja a splash screen com a logo Evolift; a apresentação respeita a preferência do sistema por movimento reduzido.
+- Use a interface responsiva com transições discretas em botões, navegação entre dias e semanas, diálogos e notificações.
 
 ### Treinos e atividades
 

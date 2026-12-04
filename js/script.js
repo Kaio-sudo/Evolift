@@ -14,6 +14,8 @@ const MAX_AVATAR_FILE_SIZE = 20 * 1024 * 1024;
 
 const elements = {
     app: document.querySelector("#app"),
+    splashScreen: document.querySelector("#splash-screen"),
+    splashName: document.querySelector("#splash-name"),
     fatalError: document.querySelector("#fatal-error"),
     fatalErrorMessage: document.querySelector("#fatal-error-message"),
     weekSelect: document.querySelector("#week-select"),
@@ -103,6 +105,28 @@ let editorActivityType = "exercise";
 let editorSetValues = [];
 let toastTimeout;
 let profileAvatarDraft = "";
+let isAppReady = false;
+let splashAnimationFinished = false;
+
+function hideSplashWhenReady() {
+    if (!isAppReady || !elements.splashScreen) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        elements.splashScreen.remove();
+        return;
+    }
+    if (splashAnimationFinished) elements.splashScreen.classList.add("is-leaving");
+}
+
+elements.splashName.addEventListener("animationend", (event) => {
+    if (event.animationName !== "splash-name-enter") return;
+    splashAnimationFinished = true;
+    hideSplashWhenReady();
+});
+elements.splashScreen.addEventListener("transitionend", (event) => {
+    if (event.target === elements.splashScreen && event.propertyName === "opacity") {
+        elements.splashScreen.remove();
+    }
+});
 
 function toLocalISODate(date) {
     const year = date.getFullYear();
@@ -1297,3 +1321,6 @@ try {
     elements.fatalError.hidden = false;
     elements.fatalErrorMessage.textContent = error.message || "Verifique o armazenamento local do navegador e tente novamente.";
 }
+
+isAppReady = true;
+hideSplashWhenReady();

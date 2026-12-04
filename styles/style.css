@@ -93,7 +93,7 @@ svg {
     place-items: center;
     background: var(--bg);
     opacity: 1;
-    transition: opacity .24s ease;
+    transition: opacity .28s ease;
 }
 
 .splash-screen.is-leaving {
@@ -110,7 +110,7 @@ svg {
     display: block;
     width: min(220px, 58vw);
     height: auto;
-    animation: splash-logo-enter .46s cubic-bezier(.2, .7, .2, 1) both;
+    animation: splash-logo-enter .6s cubic-bezier(.2, .7, .2, 1) both;
 }
 
 .splash-name {
@@ -119,7 +119,7 @@ svg {
     font-family: var(--font-display);
     font-size: 18px;
     font-weight: 500;
-    animation: splash-name-enter .36s ease-out .08s both;
+    animation: splash-name-enter .48s ease-out .1s both;
 }
 
 @keyframes splash-logo-enter {

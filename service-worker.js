@@ -1,4 +1,4 @@
-const CACHE_NAME = "evolift-v12";
+const CACHE_NAME = "evolift-v13";
 const CACHE_PREFIX = "evolift-";
 
 const FILES_TO_CACHE = [

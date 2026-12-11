@@ -23,6 +23,7 @@ Organize sua rotina de treinos de segunda a domingo, acompanhe o planejamento se
 - Cadastre, edite, exclua e reorganize exercícios.
 - Informe séries, carga em quilogramas ou quantidade de placas e repetições individualmente para cada série, além de observações opcionais. Registros antigos continuam usando quilogramas.
 - Registre atividades de cardio com duração e, opcionalmente, distância, intensidade e observações.
+- Finalize um treino com confirmação; a conclusão fica salva no dia correspondente e continua visível ao reabrir o aplicativo.
 - Marque um dia como descanso com justificativa obrigatória. O treino existente permanece salvo e pode ser retomado depois.
 
 ### Perfil, preferências e dados
@@ -40,7 +41,7 @@ O Evolift pode ser instalado pela opção oferecida pelo navegador quando acessa
 - **Android:** abra o endereço HTTPS no Chrome e escolha **Instalar app** ou **Adicionar à tela inicial** no menu do navegador.
 - **iPhone/iPad:** abra o endereço HTTPS no Safari, toque em **Compartilhar** e escolha **Adicionar à Tela de Início**.
 
-Os nomes das opções podem variar conforme o navegador e a versão do sistema. Depois de instalado, o Evolift abre em uma janela própria. O service worker mantém em cache os arquivos principais da interface e pode servi-los quando a rede estiver indisponível. Os treinos continuam salvos no armazenamento local do navegador daquele dispositivo.
+Os nomes das opções podem variar conforme o navegador e a versão do sistema. Depois de instalado, o Evolift abre em uma janela própria. O service worker mantém em cache os arquivos principais da interface e pode servi-los quando a rede estiver indisponível. As atualizações substituem o cache da interface sem apagar os treinos salvos no armazenamento local do navegador daquele dispositivo.
 
 ### Acessar pela rede local para testar
 

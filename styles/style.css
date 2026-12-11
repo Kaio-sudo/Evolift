@@ -1167,6 +1167,106 @@ svg {
     transition-duration: .08s;
 }
 
+.workout-finish-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+.button-finish-workout {
+    min-height: 40px;
+    gap: 9px;
+    padding: 0 15px;
+    border-color: #829170;
+    background: var(--moss-strong);
+    color: #20271d;
+    font-weight: 650;
+}
+
+.button-finish-workout:hover:not(:disabled) {
+    border-color: #a7b58d;
+    background: #d1d8ae;
+}
+
+.button-finish-workout:active:not(:disabled) {
+    transform: scale(.97);
+}
+
+.button-finish-workout svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.workout-completion {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 15px;
+    padding: 12px 14px;
+    border: 1px solid #53634d;
+    border-radius: 5px;
+    background: #253128;
+    color: #d8e0cb;
+}
+
+.workout-completion.is-entering {
+    animation: workout-completion-enter .32s ease both;
+}
+
+.workout-completion>span:last-child {
+    display: grid;
+    gap: 3px;
+}
+
+.workout-completion strong {
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.workout-completion small {
+    color: #9eaa99;
+    font-size: 9px;
+}
+
+.workout-completion-mark {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    place-items: center;
+    border: 1px solid #6c805f;
+    border-radius: 50%;
+    background: #344333;
+    color: #c9d6ad;
+}
+
+.workout-completion-mark svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.7;
+}
+
+@keyframes workout-completion-enter {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .add-symbol {
     font-size: 17px;
     font-weight: 300;
@@ -1410,6 +1510,11 @@ svg {
 
 .confirmation-dialog {
     width: min(100% - 28px, 440px);
+}
+
+.finish-confirmation-form .rest-dialog-copy {
+    margin: -4px 0 2px;
+    font-size: 12px;
 }
 
 .activity-type-picker {
@@ -1956,6 +2061,25 @@ svg {
         padding: 0 7px;
         font-size: 10px;
     }
+
+    .workout-finish-row {
+        justify-content: stretch;
+    }
+
+    .workout-finish-row .button-finish-workout {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .finish-confirmation-form .dialog-actions {
+        flex-direction: column;
+    }
+
+    .finish-confirmation-form .dialog-actions .button {
+        width: 100%;
+        min-height: 42px;
+        flex: 0 0 auto;
+    }
 }
 
 @media (max-width: 360px) {
@@ -2032,6 +2156,33 @@ svg {
 
 :root[data-theme="light"] .button-primary:hover {
     background: #a9bb88;
+}
+
+:root[data-theme="light"] .button-finish-workout {
+    border-color: #8e9f76;
+    background: #b7c69a;
+    color: #283328;
+}
+
+:root[data-theme="light"] .button-finish-workout:hover:not(:disabled) {
+    border-color: #82936a;
+    background: #a9bb88;
+}
+
+:root[data-theme="light"] .workout-completion {
+    border-color: #b6c4a8;
+    background: #edf2e7;
+    color: #3d4d38;
+}
+
+:root[data-theme="light"] .workout-completion small {
+    color: #687568;
+}
+
+:root[data-theme="light"] .workout-completion-mark {
+    border-color: #aab99a;
+    background: #dce6d0;
+    color: #4a613e;
 }
 
 :root[data-theme="light"] .button-quiet {

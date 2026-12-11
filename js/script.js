@@ -44,6 +44,12 @@ const elements = {
     workoutName: document.querySelector("#workout-name"),
     clearWorkout: document.querySelector("#clear-workout"),
     workoutContent: document.querySelector("#workout-content"),
+    workoutFinishRow: document.querySelector("#workout-finish-row"),
+    finishWorkout: document.querySelector("#finish-workout"),
+    workoutCompletion: document.querySelector("#workout-completion"),
+    finishWorkoutDialog: document.querySelector("#finish-workout-dialog"),
+    cancelFinishWorkout: document.querySelector("#cancel-finish-workout"),
+    confirmFinishWorkout: document.querySelector("#confirm-finish-workout"),
     restButton: document.querySelector("#rest-button"),
     restState: document.querySelector("#rest-state"),
     restReason: document.querySelector("#rest-reason"),
@@ -104,6 +110,7 @@ let editingExerciseId = null;
 let editorActivityType = "exercise";
 let editorLoadUnit = "kg";
 let editorSetValues = [];
+let finishWorkoutTarget = null;
 let toastTimeout;
 let profileAvatarDraft = "";
 let isAppReady = false;
@@ -178,7 +185,8 @@ function createBlankWeek(startDate, number) {
             id: day.id,
             name: "",
             exercises: [],
-            restReason: ""
+            restReason: "",
+            completedAt: null
         }))
     };
 }
@@ -196,6 +204,8 @@ function isValidWeek(week) {
             day.id === DAYS[index].id &&
             typeof day.name === "string" &&
             (day.restReason === undefined || typeof day.restReason === "string") &&
+            (day.completedAt === undefined || day.completedAt === null ||
+                (typeof day.completedAt === "string" && !Number.isNaN(Date.parse(day.completedAt)))) &&
             Array.isArray(day.exercises) &&
             day.exercises.every(isValidActivity)
         );
@@ -796,6 +806,9 @@ function renderWorkout() {
     elements.exerciseList.hidden = day.exercises.length === 0;
     elements.clearWorkout.hidden = resting || !hasWorkout(day);
     elements.addExercise.hidden = day.exercises.length === 0;
+    const completed = Boolean(day.completedAt);
+    elements.workoutFinishRow.hidden = resting || completed || day.exercises.length === 0;
+    elements.workoutCompletion.hidden = resting || !completed;
 
     if (day.exercises.length === 0) {
         elements.exerciseList.replaceChildren();
@@ -860,7 +873,8 @@ function createWeek(copySelected) {
                     copiedActivity.sets = activity.sets.map((set) => ({ ...set }));
                 }
                 return copiedActivity;
-            })
+            }),
+            completedAt: null
         }));
     }
 
@@ -1208,12 +1222,51 @@ function clearWorkout() {
     const day = getSelectedDay();
     if (!hasWorkout(day)) return;
     if (!window.confirm(`Limpar o treino de ${DAYS.find((entry) => entry.id === day.id).name}?`)) return;
+    const previousCompletedAt = day.completedAt;
     day.name = "";
     day.exercises = [];
+    day.completedAt = null;
     const saved = saveState();
+    if (!saved) day.completedAt = previousCompletedAt;
     renderDayList();
     renderWorkout();
     if (saved) showToast("Treino limpo.");
+}
+
+function openFinishWorkoutDialog() {
+    const day = getSelectedDay();
+    if (day.completedAt || hasRest(day) || day.exercises.length === 0) return;
+
+    finishWorkoutTarget = {
+        weekId: state.selectedWeekId,
+        dayId: state.selectedDayId
+    };
+    elements.finishWorkoutDialog.showModal();
+}
+
+function finishWorkout() {
+    if (!finishWorkoutTarget) return;
+    const week = state.weeks.find((entry) => entry.id === finishWorkoutTarget.weekId);
+    const day = week && week.days.find((entry) => entry.id === finishWorkoutTarget.dayId);
+    if (!day || day.completedAt || hasRest(day) || day.exercises.length === 0) {
+        elements.finishWorkoutDialog.close();
+        return;
+    }
+
+    day.completedAt = new Date().toISOString();
+    if (!saveState()) {
+        day.completedAt = null;
+        return;
+    }
+
+    finishWorkoutTarget = null;
+    elements.finishWorkoutDialog.close();
+    renderDayList();
+    renderWorkout();
+    elements.workoutCompletion.classList.remove("is-entering");
+    void elements.workoutCompletion.offsetWidth;
+    elements.workoutCompletion.classList.add("is-entering");
+    showToast("Treino concluído! Parabéns pelo progresso.");
 }
 
 function openRestDialog() {
@@ -1326,6 +1379,15 @@ elements.exerciseForm.addEventListener("submit", saveExercise);
 elements.closeDialog.addEventListener("click", () => elements.dialog.close());
 elements.cancelDialog.addEventListener("click", () => elements.dialog.close());
 elements.clearWorkout.addEventListener("click", clearWorkout);
+elements.finishWorkout.addEventListener("click", openFinishWorkoutDialog);
+elements.finishWorkoutDialog.addEventListener("close", () => {
+    finishWorkoutTarget = null;
+});
+elements.cancelFinishWorkout.addEventListener("click", () => {
+    finishWorkoutTarget = null;
+    elements.finishWorkoutDialog.close();
+});
+elements.confirmFinishWorkout.addEventListener("click", finishWorkout);
 elements.restButton.addEventListener("click", openRestDialog);
 elements.restForm.addEventListener("submit", saveRest);
 elements.closeRestDialog.addEventListener("click", () => elements.restDialog.close());

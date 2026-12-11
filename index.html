@@ -157,6 +157,25 @@
                             <span class="add-symbol" aria-hidden="true">+</span>
                             Adicionar exercício
                         </button>
+                        <div class="workout-finish-row" id="workout-finish-row" hidden>
+                            <button class="button button-finish-workout" id="finish-workout" type="button">
+                                <svg viewBox="0 0 20 20" aria-hidden="true">
+                                    <path d="m4.5 10.5 3.5 3.5 7.5-8" />
+                                </svg>
+                                <span>Finalizar treino</span>
+                            </button>
+                        </div>
+                        <div class="workout-completion" id="workout-completion" role="status" aria-live="polite" hidden>
+                            <span class="workout-completion-mark" aria-hidden="true">
+                                <svg viewBox="0 0 20 20">
+                                    <path d="m4.5 10.5 3.5 3.5 7.5-8" />
+                                </svg>
+                            </span>
+                            <span>
+                                <strong>Treino concluído</strong>
+                                <small>Este treino já foi finalizado.</small>
+                            </span>
+                        </div>
                     </div>
 
                     <div class="rest-state" id="rest-state" hidden>
@@ -333,6 +352,25 @@
             <div class="dialog-actions">
                 <button class="button button-quiet" id="cancel-dialog" type="button">Cancelar</button>
                 <button class="button button-primary" id="save-exercise" type="submit">Adicionar atividade</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="dialog confirmation-dialog" id="finish-workout-dialog"
+        aria-labelledby="finish-workout-dialog-title" aria-describedby="finish-workout-dialog-copy">
+        <form class="exercise-form finish-confirmation-form">
+            <div class="dialog-heading">
+                <div>
+                    <p class="eyebrow">SESSÃO DE TREINO</p>
+                    <h2 id="finish-workout-dialog-title">Finalizar treino?</h2>
+                </div>
+            </div>
+            <p class="rest-dialog-copy" id="finish-workout-dialog-copy">Tem certeza de que deseja finalizar seu treino de hoje?</p>
+            <div class="dialog-actions">
+                <button class="button button-quiet" id="cancel-finish-workout" type="button">Continuar treinando</button>
+                <button class="button button-finish-workout" id="confirm-finish-workout" type="button">
+                    Sim, finalizar treino
+                </button>
             </div>
         </form>
     </dialog>

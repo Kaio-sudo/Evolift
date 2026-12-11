@@ -250,17 +250,10 @@
                 <div class="profile-section-heading">
                     <h3 id="training-preferences-title">Preferências de treino</h3>
                 </div>
-                <div class="profile-field-grid">
+                <div class="profile-field-grid training-preferences-grid">
                     <label class="form-field">
                         <span>Meta semanal <small>dias de treino</small></span>
                         <input id="weekly-goal" type="number" min="1" max="7" step="1" required>
-                    </label>
-                    <label class="form-field">
-                        <span>Unidade de peso</span>
-                        <select id="weight-unit">
-                            <option value="kg">Quilogramas (kg)</option>
-                            <option value="lb">Libras (lb)</option>
-                        </select>
                     </label>
                 </div>
             </section>
@@ -303,6 +296,12 @@
                 </label>
                 <div class="set-fields-heading">
                     <span>PESO POR SÉRIE</span>
+                    <div class="set-load-unit" id="set-load-unit" role="group" aria-label="Unidade de carga">
+                        <button class="set-load-unit-button is-active" type="button" data-load-unit="kg"
+                            aria-pressed="true">KG</button>
+                        <button class="set-load-unit-button" type="button" data-load-unit="plates"
+                            aria-pressed="false">PLACAS</button>
+                    </div>
                     <span>Repetições opcionais</span>
                 </div>
                 <div class="set-fields" id="set-fields" aria-live="polite"></div>

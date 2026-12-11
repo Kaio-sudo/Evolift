@@ -1358,6 +1358,10 @@ svg {
     gap: 12px;
 }
 
+.training-preferences-grid {
+    grid-template-columns: minmax(0, 190px);
+}
+
 .settings-control-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(130px, 190px);
@@ -1457,7 +1461,10 @@ svg {
 
 .set-fields-heading {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
+    gap: 6px;
     margin-bottom: -8px;
     color: #8f9a8c;
     font-size: 8px;
@@ -1470,6 +1477,45 @@ svg {
     font-size: 9px;
     font-weight: 400;
     letter-spacing: 0;
+}
+
+.set-load-unit {
+    display: inline-flex;
+    flex: 0 0 auto;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid #374238;
+    border-radius: 4px;
+    background: #19211c;
+}
+
+.set-load-unit-button {
+    min-height: 23px;
+    padding: 0 7px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: #909b8e;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.set-load-unit-button:hover {
+    color: var(--text);
+}
+
+.set-load-unit-button.is-active {
+    border-color: #4a5947;
+    background: #2a342c;
+    color: #d5dcc0;
+}
+
+.set-load-unit-button:focus-visible {
+    outline: 2px solid #9dab84;
+    outline-offset: 2px;
 }
 
 .set-fields {
@@ -2220,6 +2266,21 @@ svg {
 :root[data-theme="light"] .form-field>span small,
 :root[data-theme="light"] .profile-section-heading>span {
     color: #768174;
+}
+
+:root[data-theme="light"] .set-load-unit {
+    border-color: #d0d8cc;
+    background: #f3f5ed;
+}
+
+:root[data-theme="light"] .set-load-unit-button {
+    color: #687568;
+}
+
+:root[data-theme="light"] .set-load-unit-button.is-active {
+    border-color: #b7c4a9;
+    background: #e6ebdc;
+    color: #3d4c37;
 }
 
 :root[data-theme="light"] .exercise-item {

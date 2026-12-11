@@ -21,15 +21,15 @@ Organize sua rotina de treinos de segunda a domingo, acompanhe o planejamento se
 
 - Dê um nome ao treino de cada dia.
 - Cadastre, edite, exclua e reorganize exercícios.
-- Informe séries, carga e repetições individualmente para cada série, além de observações opcionais.
+- Informe séries, carga em quilogramas ou quantidade de placas e repetições individualmente para cada série, além de observações opcionais. Registros antigos continuam usando quilogramas.
 - Registre atividades de cardio com duração e, opcionalmente, distância, intensidade e observações.
 - Marque um dia como descanso com justificativa obrigatória. O treino existente permanece salvo e pode ser retomado depois.
 
 ### Perfil, preferências e dados
 
 - Salve nome, e-mail e foto de perfil opcionais neste dispositivo.
-- Escolha o tema escuro ou claro, configure a meta semanal de 1 a 7 dias e selecione kg ou lb.
-- Ao trocar a unidade de peso, as cargas numéricas salvas são convertidas.
+- Escolha o tema escuro ou claro e configure a meta semanal de 1 a 7 dias.
+- Selecione KG ou PLACAS para cada exercício; cada série mantém seu próprio valor e a unidade escolhida fica salva no histórico. Não há conversão entre unidades.
 
 As alterações são salvas automaticamente no navegador. Não há conta, servidor de dados ou sincronização entre dispositivos. A meta configurável é uma preferência; a barra de progresso da tela principal mostra os dias planejados entre os sete dias da semana.
 

@@ -9,7 +9,7 @@ const DAYS = [
     { id: "sunday", name: "Domingo", shortName: "Domingo", compactName: "Dom", initial: "D" }
 ];
 const DEFAULT_PROFILE = { name: "", email: "", avatar: "" };
-const DEFAULT_SETTINGS = { appearance: "dark", weeklyGoal: 5, weightUnit: "kg" };
+const DEFAULT_SETTINGS = { appearance: "dark", weeklyGoal: 5 };
 const MAX_AVATAR_FILE_SIZE = 20 * 1024 * 1024;
 
 const elements = {
@@ -66,7 +66,6 @@ const elements = {
     removeProfileAvatar: document.querySelector("#remove-profile-avatar"),
     appearanceSelect: document.querySelector("#appearance-select"),
     weeklyGoal: document.querySelector("#weekly-goal"),
-    weightUnit: document.querySelector("#weight-unit"),
     exerciseCount: document.querySelector("#exercise-count"),
     emptyState: document.querySelector("#empty-state"),
     exerciseList: document.querySelector("#exercise-list"),
@@ -81,6 +80,7 @@ const elements = {
     exerciseFields: document.querySelector("#exercise-fields"),
     exerciseSeries: document.querySelector("#exercise-series"),
     setFields: document.querySelector("#set-fields"),
+    setLoadUnit: document.querySelector("#set-load-unit"),
     cardioFields: document.querySelector("#cardio-fields"),
     cardioDuration: document.querySelector("#cardio-duration"),
     cardioDistance: document.querySelector("#cardio-distance"),
@@ -102,6 +102,7 @@ const elements = {
 let state;
 let editingExerciseId = null;
 let editorActivityType = "exercise";
+let editorLoadUnit = "kg";
 let editorSetValues = [];
 let toastTimeout;
 let profileAvatarDraft = "";
@@ -222,6 +223,7 @@ function isValidActivity(activity) {
         activity.series > 0 &&
         (activity.reps === undefined || typeof activity.reps === "string") &&
         (activity.load === undefined || typeof activity.load === "string") &&
+        (activity.loadUnit === undefined || activity.loadUnit === "kg" || activity.loadUnit === "plates") &&
         (activity.sets === undefined || (
             Array.isArray(activity.sets) &&
             activity.sets.length === activity.series &&
@@ -247,6 +249,7 @@ function normalizeActivity(activity) {
         return {
             ...activity,
             type: "exercise",
+            loadUnit: activity.loadUnit === "plates" ? "plates" : "kg",
             sets: activity.sets.map((set) => ({
                 weight: set.weight,
                 reps: set.reps
@@ -261,6 +264,7 @@ function normalizeActivity(activity) {
     return {
         ...activity,
         type: "exercise",
+        loadUnit: "kg",
         sets: Array.from({ length: activity.series }, () => ({
             weight: legacyWeight,
             reps: legacyReps
@@ -302,7 +306,6 @@ function normalizeSettings(settings) {
         weeklyGoal: Number.isInteger(weeklyGoal) && weeklyGoal >= 1 && weeklyGoal <= 7
             ? weeklyGoal
             : DEFAULT_SETTINGS.weeklyGoal,
-        weightUnit: savedSettings.weightUnit === "lb" ? "lb" : DEFAULT_SETTINGS.weightUnit
     };
 }
 
@@ -448,7 +451,6 @@ function renderProfileForm() {
     elements.profileEmail.value = state.profile.email;
     elements.appearanceSelect.value = state.settings.appearance;
     elements.weeklyGoal.value = String(state.settings.weeklyGoal);
-    elements.weightUnit.value = state.settings.weightUnit;
     profileAvatarDraft = state.profile.avatar;
     renderAvatarPreview(profileAvatarDraft);
     setProfileFeedback("");
@@ -465,44 +467,14 @@ function openProfileDialog() {
     elements.profileDialog.showModal();
 }
 
-function convertWorkoutWeights(fromUnit, toUnit) {
-    if (fromUnit === toUnit) return [];
-    const factor = fromUnit === "kg" ? 2.20462262 : 0.45359237;
-    const changes = [];
-
-    state.weeks.forEach((week) => {
-        week.days.forEach((day) => {
-            day.exercises.forEach((exercise) => {
-                if (!Array.isArray(exercise.sets)) return;
-                exercise.sets.forEach((set) => {
-                    const value = Number(set.weight.trim().replace(",", "."));
-                    if (!set.weight.trim() || !Number.isFinite(value)) return;
-                    changes.push({ set, weight: set.weight });
-                    set.weight = String(Number((value * factor).toFixed(2)));
-                });
-            });
-        });
-    });
-
-    return changes;
-}
-
-function restoreWorkoutWeights(changes) {
-    changes.forEach(({ set, weight }) => {
-        set.weight = weight;
-    });
-}
-
 function saveProfileAndSettings(event) {
     event.preventDefault();
     const previousProfile = state.profile;
     const previousSettings = state.settings;
     const nextSettings = {
         appearance: elements.appearanceSelect.value === "light" ? "light" : "dark",
-        weeklyGoal: Number(elements.weeklyGoal.value),
-        weightUnit: elements.weightUnit.value === "lb" ? "lb" : "kg"
+        weeklyGoal: Number(elements.weeklyGoal.value)
     };
-    const weightChanges = convertWorkoutWeights(state.settings.weightUnit, nextSettings.weightUnit);
 
     state.profile = {
         name: elements.profileName.value.trim(),
@@ -514,7 +486,6 @@ function saveProfileAndSettings(event) {
     if (!saveState()) {
         state.profile = previousProfile;
         state.settings = previousSettings;
-        restoreWorkoutWeights(weightChanges);
         applyAppearance(previousSettings.appearance);
         setProfileFeedback("Não foi possível salvar. Verifique o espaço disponível no navegador.", true);
         return;
@@ -676,11 +647,13 @@ function createExerciseDetail(text) {
     return detail;
 }
 
-function formatWeight(weight) {
+function formatWeight(weight, loadUnit) {
     const value = weight.trim();
     if (!value) return "Sem carga";
-    const numericValue = Number(value.replace(",", "."));
-    return Number.isFinite(numericValue) ? `${value} ${state.settings.weightUnit}` : value;
+    if (loadUnit === "plates") {
+        return `${value} ${value === "1" ? "placa" : "placas"}`;
+    }
+    return `${value} kg`;
 }
 
 function createSeparator() {
@@ -766,7 +739,7 @@ function renderExercise(exercise, index, total) {
             setName.textContent = `Série ${setIndex + 1}`;
             const weight = document.createElement("span");
             weight.className = "set-weight";
-            weight.textContent = formatWeight(set.weight);
+            weight.textContent = formatWeight(set.weight, exercise.loadUnit);
             row.append(setName, weight);
             if (set.reps) {
                 const repetitions = document.createElement("span");
@@ -1016,6 +989,8 @@ function openActivityDialog(activity = null) {
     editorSetValues = type === "exercise" && activity
         ? activity.sets.map((set) => ({ ...set }))
         : [];
+    editorLoadUnit = type === "exercise" && activity ? activity.loadUnit : "kg";
+    updateLoadUnitPicker();
     if (type === "exercise") renderSetFields(editorSetValues);
     else elements.setFields.replaceChildren();
     elements.activityTypePicker.hidden = Boolean(activity);
@@ -1025,6 +1000,20 @@ function openActivityDialog(activity = null) {
     elements.saveExercise.textContent = activity ? "Salvar alterações" : `Adicionar ${activityName}`;
     elements.dialog.showModal();
     elements.exerciseName.focus();
+}
+
+function updateLoadUnitPicker() {
+    elements.setLoadUnit.querySelectorAll("button[data-load-unit]").forEach((button) => {
+        const selected = button.dataset.loadUnit === editorLoadUnit;
+        button.classList.toggle("is-active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+    });
+}
+
+function setExerciseLoadUnit(unit) {
+    editorLoadUnit = unit === "plates" ? "plates" : "kg";
+    updateLoadUnitPicker();
+    renderSetFields(editorSetValues);
 }
 
 function renderSetFields(values) {
@@ -1047,14 +1036,24 @@ function renderSetFields(values) {
         const weightField = document.createElement("label");
         weightField.className = "set-input-field";
         const weightLabel = document.createElement("span");
-        weightLabel.textContent = `Peso (${state.settings.weightUnit})`;
+        weightLabel.textContent = editorLoadUnit === "plates" ? "Número de placas" : "Peso (kg)";
         const weightInput = document.createElement("input");
-        weightInput.type = "text";
-        weightInput.inputMode = "decimal";
+        weightInput.type = editorLoadUnit === "plates" ? "number" : "text";
+        weightInput.className = "set-load-input";
+        weightInput.inputMode = editorLoadUnit === "plates" ? "numeric" : "decimal";
+        if (editorLoadUnit === "plates") {
+            weightInput.min = "0";
+            weightInput.step = "1";
+        }
         weightInput.maxLength = 12;
         weightInput.placeholder = "0";
         weightInput.value = set.weight;
-        weightInput.setAttribute("aria-label", `Peso em ${state.settings.weightUnit} da série ${index + 1}`);
+        weightInput.setAttribute(
+            "aria-label",
+            editorLoadUnit === "plates"
+                ? `Número de placas da série ${index + 1}`
+                : `Peso em kg da série ${index + 1}`
+        );
         weightInput.addEventListener("input", (event) => {
             editorSetValues[index].weight = event.currentTarget.value.trim();
         });
@@ -1126,11 +1125,29 @@ function saveExercise(event) {
             return;
         }
 
+        if (editorLoadUnit === "plates") {
+            const weightInputs = elements.setFields.querySelectorAll(".set-load-input");
+            let invalidInput = null;
+            editorSetValues.slice(0, seriesCount).forEach((set, index) => {
+                const input = weightInputs[index];
+                input.setCustomValidity("");
+                if (set.weight && !/^\d+$/.test(set.weight)) {
+                    input.setCustomValidity("Informe um número inteiro positivo ou zero.");
+                    if (!invalidInput) invalidInput = input;
+                }
+            });
+            if (invalidInput) {
+                invalidInput.reportValidity();
+                return;
+            }
+        }
+
         activity = {
             id: existing ? existing.id : createExerciseId(),
             type: "exercise",
             name,
             series: seriesCount,
+            loadUnit: editorLoadUnit,
             sets: editorSetValues.slice(0, seriesCount).map((set) => ({
                 weight: set.weight.trim(),
                 reps: set.reps.trim()
@@ -1293,6 +1310,10 @@ elements.workoutName.addEventListener("input", (event) => {
 
 elements.exerciseSeries.addEventListener("input", () => {
     renderSetFields(editorSetValues);
+});
+elements.setLoadUnit.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-load-unit]");
+    if (button) setExerciseLoadUnit(button.dataset.loadUnit);
 });
 elements.activityTypePicker.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-activity-type]");
